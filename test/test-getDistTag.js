@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-/* eslint-disable no-undef */
+
 const should = require("should");
 
 const { getDistTag } = require("../getDistTag");

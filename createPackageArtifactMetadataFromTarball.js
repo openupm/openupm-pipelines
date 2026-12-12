@@ -47,8 +47,10 @@ const hasSignedAttestation = function (tarballPath) {
         stdio: ["ignore", "pipe", "pipe"],
       },
     );
-  } catch {
-    throw new Error("Downloaded package asset is not a valid tar archive");
+  } catch (error) {
+    throw new Error("Downloaded package asset is not a valid tar archive", {
+      cause: error,
+    });
   }
   return listText
     .split(/\r?\n/)
@@ -77,9 +79,13 @@ const readPackageJsonFromTarball = function (tarballPath) {
         ? String(error.stderr)
         : "";
     if (stderr.includes("Not found in archive")) {
-      throw new Error("Downloaded package asset has no package/package.json");
+      throw new Error("Downloaded package asset has no package/package.json", {
+        cause: error,
+      });
     }
-    throw new Error("Downloaded package asset is not a valid tar archive");
+    throw new Error("Downloaded package asset is not a valid tar archive", {
+      cause: error,
+    });
   }
 
   try {

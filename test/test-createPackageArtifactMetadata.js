@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
@@ -22,7 +21,7 @@ describe("createPackageArtifactMetadata.js", function () {
     createTmpDir(tmpRoot);
   });
 
-  after(function () {
+  afterAll(function () {
     removeTmpDir(tmpRoot);
   });
 

@@ -3,11 +3,11 @@
     "allowJs": true,
     "checkJs": true,
     "noEmit": true,
-    "target": "ES2021",
+    "target": "ES2022",
     "module": "commonjs",
     "moduleResolution": "node",
-    "types": ["node", "mocha"],
+    "types": ["node", "vitest/globals"],
     "skipLibCheck": true
   },
-  "exclude": ["node_modules", "repo"]
+  "exclude": ["node_modules", "repo", "coverage"]
 }

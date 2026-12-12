@@ -1,5 +1,4 @@
 "use strict";
-/* global describe, it */
 
 const fs = require("fs");
 const http = require("http");
