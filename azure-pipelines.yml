@@ -22,7 +22,7 @@ variables:
   verdaccioPort: "4873"
   verdaccioUrl: "http://127.0.0.1:4873"
   distTag: latest
-  nodeMajorVersion: "22"
+  nodeMajorVersion: "26"
   npmToolDir: $(Pipeline.Workspace)/npm-tools
   gitHomeDir: $(Pipeline.Workspace)/git-home
   gitConfigDir: $(Pipeline.Workspace)/git-xdg
@@ -30,7 +30,7 @@ variables:
 resources:
   containers:
     - container: build_image
-      image: mcr.microsoft.com/devcontainers/javascript-node:1-${{ variables.nodeMajorVersion }}-bookworm
+      image: mcr.microsoft.com/devcontainers/javascript-node:${{ variables.nodeMajorVersion }}-bookworm
 
 stages:
   - stage: BuildPackage

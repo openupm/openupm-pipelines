@@ -15,7 +15,7 @@ const findPackage = function (packageName, searchPath) {
   return new Promise((resolve, reject) => {
     try {
       searchPath = path.resolve(process.cwd(), searchPath);
-    } catch (err) {
+    } catch {
       reject("searchPath does not exist");
     }
     const finder = findit(searchPath);
@@ -24,10 +24,10 @@ const findPackage = function (packageName, searchPath) {
       const basename = path.basename(file);
       if (basename == "package.json") {
         const dirname = relative(process.cwd(), path.dirname(file));
-        let pkg = null;
+        let pkg;
         try {
           pkg = readPackageJson(file);
-        } catch (err) {
+        } catch {
           logError(`Failed to parse ${path.join(dirname, basename)}`);
           return;
         }

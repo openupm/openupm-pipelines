@@ -1,5 +1,3 @@
-/* global afterEach, beforeEach, describe, it */
-
 const childProcess = require("child_process");
 const crypto = require("crypto");
 const fs = require("fs-extra");

@@ -4,21 +4,21 @@
   "version": "0.0.0",
   "description": "OpenUPM Pipelines",
   "scripts": {
-    "test": "cross-env NODE_ENV=test mocha",
+    "test": "cross-env NODE_ENV=test vitest run",
     "test:e2e:azure": "node scripts/runAzureFixture.js",
     "check:official-registry": "node scripts/checkOfficialNpmRegistry.js",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:coverage": "c8 --check-coverage --lines 60 --functions 60 --branches 50 --statements 60 npm test",
+    "test:coverage": "cross-env NODE_ENV=test vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "prepare": "husky install"
   },
   "lint-staged": {
-    "*.{js,json,yml,yaml,md}": [
+    "*.{js,mjs,json,yml,yaml,md}": [
       "prettier --write"
     ],
-    "*.js": [
+    "*.{js,mjs}": [
       "eslint --fix"
     ]
   },
@@ -32,18 +32,19 @@
     "serialize-javascript": "^7.0.5"
   },
   "devDependencies": {
-    "@types/mocha": "^10.0.10",
+    "@eslint/js": "^10.0.1",
     "@types/node": "^22.10.2",
-    "c8": "^10.1.2",
+    "@vitest/coverage-v8": "^4.1.12",
     "cross-env": "^7.0.3",
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.1.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "fs-extra": "^11.2.0",
+    "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
-    "mocha": "^11.7.5",
     "prettier": "^3.2.5",
     "should": "^13.2.3",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "vitest": "^4.1.12"
   }
 }

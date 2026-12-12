@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 const fs = require("fs");
 const path = require("path");
 
@@ -22,7 +21,7 @@ describe("createPackageResult.js", function () {
     createTmpDir(tmpRoot);
   });
 
-  after(function () {
+  afterAll(function () {
     removeTmpDir(tmpRoot);
   });
 

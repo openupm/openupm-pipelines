@@ -20,7 +20,7 @@ const getDistTag = function (localVer, latestVer) {
     let ret = compareVersions(localVer, latestVer);
     if (ret == 0 || ret == 1) return "latest";
     else return `patch@${localVer}`.replace(/[^a-zA-Z0-9-._~]/g, "-");
-  } catch (err) {
+  } catch {
     // Not valid semver, always return latest.
     return "latest";
   }

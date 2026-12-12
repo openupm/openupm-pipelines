@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 require("should");
 const fs = require("fs");
 const path = require("path");
